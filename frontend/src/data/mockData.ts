@@ -1,0 +1,186 @@
+import type {
+  ActivityEvent,
+  DemoUser,
+  DocumentRecord,
+  Employee,
+  Organization,
+} from '../types/oms';
+
+export const DEMO_USER: DemoUser = {
+  id: 'EMP-2001',
+  name: 'Ananya Sharma',
+  email: 'ananya.sharma@northstar.example',
+  role: 'Demo Administrator',
+};
+
+export const INITIAL_ORGANIZATIONS: Organization[] = [
+  {
+    id: 'ORG-1001',
+    name: 'Northstar Technologies',
+    description: 'Cloud and software services company.',
+    status: 'Active',
+    createdAt: '2024-02-15',
+  },
+  {
+    id: 'ORG-1002',
+    name: 'BluePeak Consulting',
+    description: 'Technology and business consulting.',
+    status: 'Active',
+    createdAt: '2023-08-03',
+  },
+  {
+    id: 'ORG-1003',
+    name: 'Greenfield Retail Group',
+    description: 'Retail operations and digital commerce.',
+    status: 'Active',
+    createdAt: '2025-01-20',
+  },
+  {
+    id: 'ORG-1004',
+    name: 'Summit Health Partners',
+    description: 'Healthcare administration and services.',
+    status: 'Inactive',
+    createdAt: '2022-11-09',
+  },
+];
+
+export const INITIAL_EMPLOYEES: Employee[] = [
+  {
+    id: 'EMP-2001',
+    name: 'Ananya Sharma',
+    email: 'ananya.sharma@northstar.example',
+    orgId: 'ORG-1001',
+    status: 'Active',
+    joinedAt: '2024-03-01',
+  },
+  {
+    id: 'EMP-2002',
+    name: 'Rohan Mehta',
+    email: 'rohan.mehta@northstar.example',
+    orgId: 'ORG-1001',
+    status: 'Active',
+    joinedAt: '2024-04-12',
+  },
+  {
+    id: 'EMP-2003',
+    name: 'Priya Nair',
+    email: 'priya.nair@bluepeak.example',
+    orgId: 'ORG-1002',
+    status: 'Active',
+    joinedAt: '2023-09-10',
+  },
+  {
+    id: 'EMP-2004',
+    name: 'Kabir Singh',
+    email: 'kabir.singh@greenfield.example',
+    orgId: 'ORG-1003',
+    status: 'Active',
+    joinedAt: '2025-02-02',
+  },
+  {
+    id: 'EMP-2005',
+    name: 'Meera Iyer',
+    email: 'meera.iyer@northstar.example',
+    orgId: 'ORG-1001',
+    status: 'Inactive',
+    joinedAt: '2023-06-18',
+  },
+  {
+    id: 'EMP-2006',
+    name: 'Arjun Das',
+    email: 'arjun.das@summit.example',
+    orgId: 'ORG-1004',
+    status: 'Active',
+    joinedAt: '2022-12-01',
+  },
+];
+
+export const INITIAL_DOCUMENTS: DocumentRecord[] = [
+  {
+    id: 'DOC-3001',
+    name: 'Employee Handbook 2026.pdf',
+    type: 'PDF',
+    description: 'Company-wide policies, benefits, and onboarding guidelines for 2026.',
+    orgId: 'ORG-1001',
+    authorId: 'EMP-2001',
+    status: 'Active',
+    createdAt: '2026-01-10',
+    updatedAt: '2026-01-10',
+  },
+  {
+    id: 'DOC-3002',
+    name: 'Cloud Operations Runbook.docx',
+    type: 'DOCX',
+    description: 'Standard operating procedures for cloud infrastructure and incident response.',
+    orgId: 'ORG-1001',
+    authorId: 'EMP-2002',
+    status: 'Active',
+    createdAt: '2026-02-18',
+    updatedAt: '2026-02-18',
+  },
+  {
+    id: 'DOC-3003',
+    name: 'Consulting Delivery Guide.pdf',
+    type: 'PDF',
+    description: 'Client engagement lifecycle and delivery quality standards.',
+    orgId: 'ORG-1002',
+    authorId: 'EMP-2003',
+    status: 'Active',
+    createdAt: '2025-12-05',
+    updatedAt: '2025-12-05',
+  },
+  {
+    id: 'DOC-3004',
+    name: 'Retail Store Procedures.xlsx',
+    type: 'XLSX',
+    description: 'Daily store checklist, inventory audit, and POS reconciliation sheet.',
+    orgId: 'ORG-1003',
+    authorId: 'EMP-2004',
+    status: 'Active',
+    createdAt: '2026-03-01',
+    updatedAt: '2026-03-01',
+  },
+];
+
+export const INITIAL_ACTIVITY: ActivityEvent[] = [
+  {
+    id: 'ACT-1',
+    actor: 'Kabir Singh',
+    action: 'uploaded document',
+    item: 'Retail Store Procedures.xlsx',
+    timestamp: '2026-03-01 14:20',
+    targetPath: '/documents/DOC-3004',
+  },
+  {
+    id: 'ACT-2',
+    actor: 'Rohan Mehta',
+    action: 'uploaded document',
+    item: 'Cloud Operations Runbook.docx',
+    timestamp: '2026-02-18 11:05',
+    targetPath: '/documents/DOC-3002',
+  },
+  {
+    id: 'ACT-3',
+    actor: 'Ananya Sharma',
+    action: 'uploaded document',
+    item: 'Employee Handbook 2026.pdf',
+    timestamp: '2026-01-10 09:30',
+    targetPath: '/documents/DOC-3001',
+  },
+  {
+    id: 'ACT-4',
+    actor: 'Priya Nair',
+    action: 'updated document',
+    item: 'Consulting Delivery Guide.pdf',
+    timestamp: '2025-12-05 16:45',
+    targetPath: '/documents/DOC-3003',
+  },
+  {
+    id: 'ACT-5',
+    actor: 'Ananya Sharma',
+    action: 'added organization',
+    item: 'Greenfield Retail Group',
+    timestamp: '2025-01-20 10:15',
+    targetPath: '/organizations/ORG-1003',
+  },
+];
